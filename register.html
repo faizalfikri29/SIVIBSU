@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registrasi Akun Petugas Baru - SiVibsu Portal">
+  <title>Daftar Petugas - SiVibsu Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body style="background-color: var(--bg-base);">
+
+  <!-- Top Navbar -->
+  <nav class="pub-navbar">
+    <div class="container">
+      <a href="index.html" class="pub-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span>SiVibsu Publik</span>
+      </a>
+      <a href="index.html" class="btn btn-outline" style="border-radius: 20px; font-weight: 500;">
+        <span>Kembali ke Beranda</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Register Form Wrapper -->
+  <main class="container" style="padding-top: 50px; display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="card-panel" style="width: 100%; max-width: 480px; padding: 40px; margin-bottom: 40px;">
+      
+      <div style="text-align: center; margin-bottom: 28px;">
+        <h2 style="font-size: 24px; font-weight: 700; color: var(--primary-navy); margin-bottom: 6px;">Daftar Akun Petugas</h2>
+        <p style="color: var(--text-muted); font-size: 14px;">Daftarkan akun administrator pengelola baru.</p>
+      </div>
+
+      <div id="errorBanner" style="display: none; background-color: var(--status-ditolak-bg); color: var(--status-ditolak-color); border: 1px solid rgba(197, 34, 31, 0.2); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; font-weight: 600; margin-bottom: 20px; text-align: center;">
+        <!-- Error texts -->
+      </div>
+
+      <form id="authRegisterForm">
+        <div class="form-group">
+          <label class="form-label" for="regName">Nama Lengkap</label>
+          <div class="form-input-container">
+            <span class="form-input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input type="text" id="regName" class="form-input" style="padding-left: 44px;" placeholder="Contoh: Ahmad Syafiq" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Instansi Kerja</label>
+          <div class="form-input-container">
+            <span class="form-input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <input type="email" id="regEmail" class="form-input" style="padding-left: 44px;" placeholder="username@sivibsu.go.id" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regNip">NIP / Nomor ID Petugas</label>
+          <div class="form-input-container">
+            <span class="form-input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+                <line x1="7" y1="8" x2="17" y2="8"></line>
+                <line x1="7" y1="12" x2="17" y2="12"></line>
+                <circle cx="9" cy="16" r="1"></circle>
+                <circle cx="15" cy="16" r="1"></circle>
+              </svg>
+            </span>
+            <input type="text" id="regNip" class="form-input" style="padding-left: 44px;" placeholder="Masukkan 18 digit NIP" maxlength="18" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regRole">Peran Akses (Role)</label>
+          <div class="form-input-container">
+            <span class="form-input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <select id="regRole" class="form-input" style="padding-left: 44px; background-color: white;" required>
+              <option value="" disabled selected>Pilih Peran Akses</option>
+              <option value="Petugas Input">Petugas Input (CRUD Data)</option>
+              <option value="Verifikator">Verifikator (Verifikasi & Status)</option>
+              <option value="Admin">Admin (Akses Penuh)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Kata Sandi</label>
+          <div class="form-input-container">
+            <span class="form-input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input type="password" id="regPassword" class="form-input" style="padding-left: 44px;" placeholder="Minimal 6 karakter" minlength="6" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regConfirmPassword">Konfirmasi Kata Sandi</label>
+          <div class="form-input-container">
+            <span class="form-input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input type="password" id="regConfirmPassword" class="form-input" style="padding-left: 44px;" placeholder="Ulangi kata sandi" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-navy" style="width: 100%; padding: 12px; font-size: 14px; margin-top: 10px;">Daftar Akun Baru</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 24px; font-size: 13px; color: var(--text-muted);">
+        Sudah memiliki akun? <a href="login.html" style="font-weight: 600;">Masuk di Sini</a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('authRegisterForm');
+    const nipInput = document.getElementById('regNip');
+    const passwordInput = document.getElementById('regPassword');
+    const confirmPasswordInput = document.getElementById('regConfirmPassword');
+    const errorBanner = document.getElementById('errorBanner');
+
+    // NIP validation: only digits
+    nipInput.addEventListener('input', function() {
+      this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+    // Form submit
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const pwd = passwordInput.value;
+      const confirmPwd = confirmPasswordInput.value;
+
+      if (pwd !== confirmPwd) {
+        errorBanner.textContent = 'Konfirmasi kata sandi tidak sesuai dengan kata sandi.';
+        errorBanner.style.display = 'block';
+        confirmPasswordInput.style.borderColor = 'var(--status-ditolak-color)';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (nipInput.value.length < 9) {
+        errorBanner.textContent = 'Nomor NIP / ID Petugas tidak valid.';
+        errorBanner.style.display = 'block';
+        nipInput.style.borderColor = 'var(--status-ditolak-color)';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Success logic - Save registration variables to LocalStorage
+      const newOfficer = {
+        name: document.getElementById('regName').value.trim(),
+        email: document.getElementById('regEmail').value.trim(),
+        nip: nipInput.value.trim(),
+        role: document.getElementById('regRole').value
+      };
+      
+      localStorage.setItem('sivibsu_registered_officer', JSON.stringify(newOfficer));
+
+      // Redirect back to login screen with parameters
+      window.location.href = 'login.html?registered=success';
+    });
+  </script>
+</body>
+</html>

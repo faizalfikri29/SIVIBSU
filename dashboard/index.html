@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kalkulasi Subsidi Overview - SiVibsu Portal Dashboard">
+  <title>Dashboard Overview - SiVibsu Portal</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    // Session Guard
+    if (localStorage.getItem('sivibsu_auth') !== 'true') {
+      window.location.href = '../login.html';
+    }
+  </script>
+</head>
+<body style="background-color: var(--bg-base);">
+
+  <!-- Dashboard Navigation Header -->
+  <header class="portal-header">
+    <div class="container">
+      <div class="portal-logo">
+        <!-- Shield/Lock Logo icon -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-navy)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>SiVibsu Portal</span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="portal-nav">
+        <a href="index.html" class="portal-nav-link active">Dashboard</a>
+        <a href="data-penerima.html" class="portal-nav-link">Data Penerima</a>
+        <a href="peta-sebaran.html" class="portal-nav-link">Peta Sebaran</a>
+        <a href="integrasi.html" class="portal-nav-link">Integrasi Lembaga</a>
+      </nav>
+
+      <!-- Profile & Logout -->
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2;">
+          <span id="headerUserName" style="font-size: 13px; font-weight: 700; color: var(--primary-navy);">Nama Petugas</span>
+          <span id="headerUserRole" style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Role</span>
+        </div>
+        <span style="color: var(--primary-navy); cursor: pointer;" class="flex-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <button id="logoutBtn" class="btn btn-outline" style="border-radius: 6px; padding: 6px 14px; font-size: 13px; font-weight: 600; border-color: var(--primary-navy); color: var(--primary-navy);">
+          <span>Logout</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Body Container -->
+  <main class="container" style="padding-bottom: 60px;">
+    
+    <div class="dashboard-title-row">
+      <div>
+        <h1 style="font-size: 28px; font-weight: 700; color: var(--primary-navy); margin-bottom: 4px;">Kalkulasi Subsidi Overview</h1>
+        <p style="color: var(--text-muted); font-size: 14px;">Ringkasan data penerima dan penyaluran bantuan sosial.</p>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <button class="btn btn-navy" id="execReportBtn" style="padding: 10px 18px; border-radius: 6px; background-color: var(--primary-blue);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span>Laporan Eksekutif (PDF)</span>
+        </button>
+        <button class="btn btn-outline" id="syncBtn" style="padding: 10px 18px; border-radius: 6px; border-color: var(--primary-navy); color: var(--primary-navy);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" id="syncIcon">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span>Tarik Data Terbaru</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats row cards -->
+    <div class="grid-3" style="margin-bottom: 24px;">
+      
+      <!-- Total Penerima -->
+      <div class="card-panel flex-center" style="justify-content: space-between; align-items: flex-start; position: relative;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 12px;">Total Penerima</div>
+          <div id="mainTotalPenerima" style="font-size: 36px; font-weight: 800; color: var(--primary-navy); margin-bottom: 8px;">1,245,890</div>
+          <div class="badge badge-aktif" id="mainPenerimaBadge" style="font-size: 11px;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            <span>+4.2% dari bulan lalu</span>
+          </div>
+        </div>
+        <div style="background-color: #e8f0fe; color: var(--primary-blue); width: 36px; height: 36px; border-radius: 6px;" class="flex-center">
+          <!-- Users Icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Program Disalurkan -->
+      <div class="card-panel flex-center" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 12px;">Program Disalurkan</div>
+          <div id="mainProgramDisalurkan" style="font-size: 36px; font-weight: 800; color: var(--primary-navy); margin-bottom: 8px;">4 Program</div>
+          <div id="mainProgramList" style="font-size: 12px; color: var(--text-muted); font-weight: 500;">PKH, BPNT, BLT, BST Aktif</div>
+        </div>
+        <div style="background-color: #e8f0fe; color: var(--primary-blue); width: 36px; height: 36px; border-radius: 6px;" class="flex-center">
+          <!-- Delivery Truck Icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Kecamatan Terbanyak -->
+      <div class="card-panel flex-center" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 12px;">Kecamatan Terbanyak</div>
+          <div id="mainKecamatanTerbanyak" style="font-size: 36px; font-weight: 800; color: var(--primary-navy); margin-bottom: 4px;">Cimanggis</div>
+          <div id="mainKecamatanSubVal" style="font-size: 13px; font-weight: 700; color: var(--primary-navy); margin-bottom: 2px;">14,520 KPM</div>
+          <div id="mainKecamatanStat" style="font-size: 12px; color: var(--text-muted); font-weight: 500;">20% dari total kota</div>
+        </div>
+        <div style="background-color: #e8f0fe; color: var(--primary-blue); width: 36px; height: 36px; border-radius: 6px;" class="flex-center">
+          <!-- Building Icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+            <line x1="9" y1="22" x2="9" y2="16"></line>
+            <line x1="15" y1="22" x2="15" y2="16"></line>
+            <line x1="9" y1="16" x2="15" y2="16"></line>
+            <path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M12 6h.01M12 10h.01"></path>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Data Graphics / Interactive Filters Section -->
+    <div class="dashboard-grid-main">
+      
+      <!-- Col 1: Analisis Data Status Verifikasi -->
+      <div class="card-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Analisis Data</div>
+            <h2 style="font-size: 18px; font-weight: 700; color: var(--primary-navy);">Status Verifikasi</h2>
+          </div>
+          <!-- Menu Dot Dot Dot icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="3" style="cursor: pointer;">
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="12" cy="5" r="1"></circle>
+            <circle cx="12" cy="19" r="1"></circle>
+          </svg>
+        </div>
+
+        <!-- CSS Bar Chart mockup -->
+        <div style="display: flex; width: 100%;">
+          
+          <!-- Y-axis scale labels -->
+          <div style="display: flex; flex-direction: column; justify-content: space-between; height: 220px; font-size: 10px; color: var(--text-muted); padding-bottom: 25px; padding-right: 8px; text-align: right; width: 24px;">
+            <div>10k</div>
+            <div>5k</div>
+            <div>0</div>
+          </div>
+          
+          <!-- Bar container -->
+          <div class="bar-chart-container" style="flex: 1; border-left: 1px solid var(--border-color);">
+            <!-- Jan -->
+            <div class="bar-chart-col">
+              <div class="bar-chart-bar" style="height: 35%; background-color: #1a2e40;"></div>
+              <span class="bar-chart-label">Jan</span>
+            </div>
+            <!-- Feb -->
+            <div class="bar-chart-col">
+              <div class="bar-chart-bar" style="height: 48%; background-color: #1a2e40;"></div>
+              <span class="bar-chart-label">Feb</span>
+            </div>
+            <!-- Mar -->
+            <div class="bar-chart-col">
+              <div class="bar-chart-bar" style="height: 25%; background-color: #1a2e40;"></div>
+              <span class="bar-chart-label">Mar</span>
+            </div>
+            <!-- Apr -->
+            <div class="bar-chart-col">
+              <div class="bar-chart-bar" style="height: 40%; background-color: #1a2e40;"></div>
+              <span class="bar-chart-label">Apr</span>
+            </div>
+            <!-- Mei -->
+            <div class="bar-chart-col">
+              <div class="bar-chart-bar" style="height: 52%; background-color: #1a2e40;"></div>
+              <span class="bar-chart-label">Mei</span>
+            </div>
+            <!-- Jun -->
+            <div class="bar-chart-col">
+              <div class="bar-chart-bar" style="height: 30%; background-color: #1a2e40;"></div>
+              <span class="bar-chart-label">Jun</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Col 2: Distribusi Proporsi Bantuan -->
+      <div class="card-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Distribusi</div>
+            <h2 style="font-size: 18px; font-weight: 700; color: var(--primary-navy);">Proporsi Bantuan</h2>
+          </div>
+          <!-- Pie/Chart icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2v10h10"></path>
+          </svg>
+        </div>
+
+        <div class="pie-chart-wrapper">
+          <!-- Circular SVG representing Donut Chart proportions -->
+          <svg width="130" height="130" viewBox="0 0 36 36" style="transform: rotate(-90deg);">
+            <!-- BG ring -->
+            <circle cx="18" cy="18" r="15.915" fill="none" stroke="#cbd5e1" stroke-width="4"></circle>
+            <!-- PKH segment: 65% (stroke-dasharray: 65 35) -->
+            <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--primary-navy)" stroke-width="4" stroke-dasharray="65 35" stroke-dashoffset="0"></circle>
+            <!-- BPNT segment: 25% (stroke-dasharray: 25 75, offset: -65) -->
+            <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--primary-blue)" stroke-width="4" stroke-dasharray="25 75" stroke-dashoffset="-65"></circle>
+          </svg>
+          
+          <!-- Custom legends -->
+          <div class="pie-legend">
+            <div class="pie-legend-item">
+              <span class="pie-color-dot" style="background-color: var(--primary-navy);"></span>
+              <span>PKH (65%)</span>
+            </div>
+            <div class="pie-legend-item">
+              <span class="pie-color-dot" style="background-color: var(--primary-blue);"></span>
+              <span>BPNT (25%)</span>
+            </div>
+            <div class="pie-legend-item">
+              <span class="pie-color-dot" style="background-color: #cbd5e1;"></span>
+              <span>BLT (10%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 3: Quick Filter Panel -->
+      <div class="card-panel filter-card">
+        <h3 class="filter-title">
+          <!-- Filter Icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-navy)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Quick Filter</span>
+        </h3>
+
+        <form id="quickFilterForm">
+          <!-- Kecamatan Dropdown -->
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="filterKec" style="font-weight: 500; font-size: 13px;">Kecamatan</label>
+            <select id="filterKec" class="form-input" style="background-color: #f8fafc; font-size: 13px; padding: 10px;">
+              <option value="all">Semua Kecamatan</option>
+              <option value="Cimanggis">Cimanggis</option>
+              <option value="Cilodong">Cilodong</option>
+              <option value="Beji">Beji</option>
+            </select>
+          </div>
+
+          <!-- Program Dropdown -->
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="filterProg" style="font-weight: 500; font-size: 13px;">Program Bantuan</label>
+            <select id="filterProg" class="form-input" style="background-color: #f8fafc; font-size: 13px; padding: 10px;">
+              <option value="all">Semua Program</option>
+              <option value="PKH">PKH</option>
+              <option value="BPNT">BPNT</option>
+              <option value="BLT">BLT</option>
+            </select>
+          </div>
+
+          <!-- Status radio options -->
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label class="form-label" style="font-weight: 500; font-size: 13px; margin-bottom: 4px;">Status Penerima</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="statusSelect" value="aktif" checked class="radio-input">
+                <span>Aktif</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="statusSelect" value="nonaktif" class="radio-input">
+                <span>Non-Aktif</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-navy" style="width: 100%; border-radius: 6px; padding: 11px; font-size: 13px;">Terapkan Filter</button>
+          
+          <!-- Filter Results Box -->
+          <div id="filterResultBox" style="margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border-color); display: none; text-align: left;">
+            <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+              <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background-color: var(--primary-blue); animation: pulse 1.5s infinite;"></span>
+              <span>Hasil Pencarian Real-time</span>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
+              <div style="background-color: var(--bg-base); padding: 8px 10px; border-radius: 6px; border-left: 3px solid var(--primary-blue);">
+                <div style="font-size: 10px; color: var(--text-muted); font-weight: 500;">Penerima (KPM)</div>
+                <div id="resultCount" style="font-size: 16px; font-weight: 800; color: var(--primary-navy);">0 KPM</div>
+              </div>
+              
+              <div style="background-color: var(--bg-base); padding: 8px 10px; border-radius: 6px; border-left: 3px solid var(--status-aktif-color);">
+                <div style="font-size: 10px; color: var(--text-muted); font-weight: 500;">Total Dana</div>
+                <div id="resultDana" style="font-size: 16px; font-weight: 800; color: var(--primary-navy); white-space: nowrap;">Rp 0</div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 11px; font-weight: 700; color: var(--primary-navy); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px;">Daftar KPM Terfilter:</div>
+              <ul id="resultList" style="list-style: none; font-size: 12px; display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; padding-right: 4px;">
+                <!-- Filled dynamically -->
+              </ul>
+            </div>
+          </div>
+
+          <a href="peta-sebaran.html" class="btn btn-outline" style="width: 100%; border-radius: 6px; padding: 11px; font-size: 13px; margin-top: 10px; display: flex; gap: 8px; justify-content: center;">
+            <!-- Map Pin Icon -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Lihat Peta Geografis</span>
+          </a>
+        </form>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    // Load profile info
+    const username = localStorage.getItem('sivibsu_username') || 'Petugas';
+    const role = localStorage.getItem('sivibsu_role') || 'Petugas Input';
+    document.getElementById('headerUserName').textContent = username;
+    document.getElementById('headerUserRole').textContent = role;
+
+    // Handle Logout
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', function() {
+      localStorage.removeItem('sivibsu_auth');
+      window.location.href = '../index.html';
+    });
+
+    // Initialize default recipients if not exists in localStorage
+    const defaultRecipients = [
+      { id: 1, nik: '3276041234560001', nama: 'Ahmad Syafiq', alamat: 'Jln Indah No 45, RT 01/RW 01', kecamatan: 'Cimanggis', status: 'Aktif', bansos: 'Rp 600.000', program: 'PKH', suratNo: 'SV-DP-2026-00001' },
+      { id: 2, nik: '3276059876540002', nama: 'Sholihin Akbar', alamat: 'Jln Setu Raya Blok C No 12', kecamatan: 'Cilodong', status: 'Pending', bansos: 'Rp 0', program: 'BPNT', suratNo: 'SV-DP-2026-00002' },
+      { id: 3, nik: '3276021223300003', nama: 'Siti Aminah', alamat: 'Komp. Mawar Lestari B/4', kecamatan: 'Beji', status: 'Di Tolak', bansos: '-', program: 'BLT', suratNo: 'SV-DP-2026-00003' },
+      { id: 4, nik: '3276045544330004', nama: 'Budi Santoso', alamat: 'Jln Merdeka Timur Gg. 2', kecamatan: 'Cimanggis', status: 'Aktif', bansos: 'Rp 1.200.000', program: 'PKH', suratNo: 'SV-DP-2026-00004' }
+    ];
+
+    if (!localStorage.getItem('sivibsu_penerima')) {
+      localStorage.setItem('sivibsu_penerima', JSON.stringify(defaultRecipients));
+    }
+
+    // Function to calculate and render dynamic visualizations based on local storage data
+    function updateVisualizations() {
+      const data = JSON.parse(localStorage.getItem('sivibsu_penerima')) || defaultRecipients;
+      
+      // 1. Calculate General Stats
+      const totalPenerima = data.length;
+      let totalAnggaran = 0;
+      const programs = new Set();
+      const kecamatanCounts = {};
+
+      let countAktif = 0;
+      let pkhCount = 0;
+      let bpntCount = 0;
+      let bltCount = 0;
+
+      data.forEach(r => {
+        if (r.status === 'Aktif') {
+          countAktif++;
+          if (r.bansos && r.bansos !== '-') {
+            const num = parseInt(r.bansos.replace(/[^0-9]/g, ''), 10) || 0;
+            totalAnggaran += num;
+          }
+        }
+
+        if (r.program) {
+          programs.add(r.program);
+          if (r.program === 'PKH') pkhCount++;
+          else if (r.program === 'BPNT') bpntCount++;
+          else if (r.program === 'BLT') bltCount++;
+        }
+
+        if (r.kecamatan) {
+          kecamatanCounts[r.kecamatan] = (kecamatanCounts[r.kecamatan] || 0) + 1;
+        }
+      });
+
+      const cityTotalKpm = 1245890 + (totalPenerima - defaultRecipients.length);
+      const totalPrograms = Math.max(4, programs.size);
+      
+      let topKec = 'Cimanggis';
+      let topKecCount = 14520;
+      let maxLocalCount = 0;
+      for (const k in kecamatanCounts) {
+        if (kecamatanCounts[k] > maxLocalCount) {
+          maxLocalCount = kecamatanCounts[k];
+          topKec = k;
+        }
+      }
+      if (topKec === 'Cilodong') topKecCount = 12100;
+      else if (topKec === 'Beji') topKecCount = 9850;
+
+      document.getElementById('mainTotalPenerima').textContent = cityTotalKpm.toLocaleString('id-ID');
+      document.getElementById('mainProgramDisalurkan').textContent = `${totalPrograms} Program`;
+      document.getElementById('mainKecamatanTerbanyak').textContent = topKec;
+      document.getElementById('mainKecamatanSubVal').textContent = `${topKecCount.toLocaleString('id-ID')} KPM`;
+
+      const verifiedRate = totalPenerima > 0 ? (countAktif / totalPenerima) * 100 : 75;
+      const barChartJun = document.querySelector('.bar-chart-container .bar-chart-col:nth-child(6) .bar-chart-bar');
+      if (barChartJun) {
+        barChartJun.style.height = `${verifiedRate}%`;
+        barChartJun.title = `Jun: ${verifiedRate.toFixed(1)}% Terverifikasi`;
+      }
+
+      const totalProgSum = pkhCount + bpntCount + bltCount || 1;
+      const pkhPct = Math.round((pkhCount / totalProgSum) * 100);
+      const bpntPct = Math.round((bpntCount / totalProgSum) * 100);
+      const bltPct = 100 - pkhPct - bpntPct;
+
+      const segments = document.querySelectorAll('.pie-chart-wrapper svg circle');
+      if (segments.length >= 3) {
+        segments[1].setAttribute('stroke-dasharray', `${pkhPct} ${100 - pkhPct}`);
+        segments[1].setAttribute('stroke-dashoffset', `0`);
+        segments[2].setAttribute('stroke-dasharray', `${bpntPct} ${100 - bpntPct}`);
+        segments[2].setAttribute('stroke-dashoffset', `${-pkhPct}`);
+        
+        let bltCircle = document.getElementById('bltSegment');
+        if (!bltCircle) {
+          bltCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          bltCircle.setAttribute('id', 'bltSegment');
+          bltCircle.setAttribute('cx', '18');
+          bltCircle.setAttribute('cy', '18');
+          bltCircle.setAttribute('r', '15.915');
+          bltCircle.setAttribute('fill', 'none');
+          bltCircle.setAttribute('stroke', '#cbd5e1');
+          bltCircle.setAttribute('stroke-width', '4');
+          segments[1].parentNode.appendChild(bltCircle);
+        }
+        bltCircle.setAttribute('stroke-dasharray', `${bltPct} ${100 - bltPct}`);
+        bltCircle.setAttribute('stroke-dashoffset', `${-(pkhPct + bpntPct)}`);
+      }
+
+      const legends = document.querySelectorAll('.pie-legend-item span:nth-child(2)');
+      if (legends.length >= 3) {
+        legends[0].textContent = `PKH (${pkhPct}%)`;
+        legends[1].textContent = `BPNT (${bpntPct}%)`;
+        legends[2].textContent = `BLT (${bltPct}%)`;
+      }
+    }
+
+    // Tarik Data Sync simulation
+    const syncBtn = document.getElementById('syncBtn');
+    const syncIcon = document.getElementById('syncIcon');
+    syncBtn.addEventListener('click', function() {
+      syncIcon.style.animation = 'spin 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite';
+      syncBtn.disabled = true;
+      syncBtn.querySelector('span').textContent = 'Menarik Data...';
+
+      setTimeout(() => {
+        syncIcon.style.animation = '';
+        syncBtn.disabled = false;
+        syncBtn.querySelector('span').textContent = 'Tarik Data Terbaru';
+
+        const currentList = JSON.parse(localStorage.getItem('sivibsu_penerima')) || defaultRecipients;
+        const exists = currentList.some(r => r.nik === '3276089988770005');
+
+        if (!exists) {
+          const newRecipient = {
+            id: 5,
+            nik: '3276089988770005',
+            nama: 'Roni Wijaya',
+            alamat: 'Jln Raya Bogor Km 30',
+            kecamatan: 'Cilodong',
+            status: 'Aktif',
+            bansos: 'Rp 900.000',
+            program: 'BPNT',
+            suratNo: 'SV-DP-2026-00005'
+          };
+          currentList.push(newRecipient);
+          localStorage.setItem('sivibsu_penerima', JSON.stringify(currentList));
+          
+          updateVisualizations();
+          if (document.getElementById('filterResultBox').style.display === 'block') {
+            applyFilter();
+          }
+          alert('Tarik data berhasil! 1 data baru (Roni Wijaya) terunduh.');
+        } else {
+          alert('Data sudah sinkron. Tidak ada data baru yang ditarik.');
+        }
+      }, 1500);
+    });
+
+    const filterForm = document.getElementById('quickFilterForm');
+    const filterResultBox = document.getElementById('filterResultBox');
+    const resultCountEl = document.getElementById('resultCount');
+    const resultDanaEl = document.getElementById('resultDana');
+    const resultListEl = document.getElementById('resultList');
+
+    function updateOverviewStats(filteredData, isFiltered) {
+      if (isFiltered) {
+        const count = filteredData.length;
+        let totalDana = 0;
+        const uniqueProgs = new Set();
+        const kecCounts = {};
+
+        filteredData.forEach(r => {
+          if (r.bansos && r.bansos !== '-') {
+            const num = parseInt(r.bansos.replace(/[^0-9]/g, ''), 10) || 0;
+            totalDana += num;
+          }
+          if (r.program) uniqueProgs.add(r.program);
+          if (r.kecamatan) kecCounts[r.kecamatan] = (kecCounts[r.kecamatan] || 0) + 1;
+        });
+
+        let topKec = '-';
+        let topKecCount = 0;
+        for (const k in kecCounts) {
+          if (kecCounts[k] > topKecCount) {
+            topKecCount = kecCounts[k];
+            topKec = k;
+          }
+        }
+
+        document.getElementById('mainTotalPenerima').textContent = count.toLocaleString('id-ID');
+        const mainTotalPenerimaBadge = document.getElementById('mainPenerimaBadge');
+        if (mainTotalPenerimaBadge) {
+          mainTotalPenerimaBadge.className = 'badge badge-aktif';
+          mainTotalPenerimaBadge.innerHTML = `
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            <span>Alokasi: Rp ${totalDana.toLocaleString('id-ID')}</span>
+          `;
+        }
+        document.getElementById('mainProgramDisalurkan').textContent = `${uniqueProgs.size} Program`;
+        document.getElementById('mainProgramList').textContent = uniqueProgs.size > 0 ? Array.from(uniqueProgs).join(', ') + ' Terfilter' : 'Tidak ada program';
+        document.getElementById('mainKecamatanTerbanyak').textContent = topKec;
+        document.getElementById('mainKecamatanSubVal').textContent = `${topKecCount} KPM`;
+        document.getElementById('mainKecamatanStat').textContent = 'Wilayah Terfilter';
+      } else {
+        updateVisualizations();
+        const mainTotalPenerimaBadge = document.getElementById('mainPenerimaBadge');
+        if (mainTotalPenerimaBadge) {
+          mainTotalPenerimaBadge.className = 'badge badge-aktif';
+          mainTotalPenerimaBadge.innerHTML = `
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            <span>+4.2% dari bulan lalu</span>
+          `;
+        }
+        document.getElementById('mainProgramList').textContent = 'PKH, BPNT, BLT, BST Aktif';
+        document.getElementById('mainKecamatanStat').textContent = '20% dari total kota';
+      }
+    }
+
+    function applyFilter() {
+      const kec = document.getElementById('filterKec').value;
+      const prog = document.getElementById('filterProg').value;
+      const statusValue = document.querySelector('input[name="statusSelect"]:checked').value;
+      const currentList = JSON.parse(localStorage.getItem('sivibsu_penerima')) || defaultRecipients;
+
+      const filtered = currentList.filter(r => {
+        const matchKec = kec === 'all' || r.kecamatan === kec;
+        const matchProg = prog === 'all' || r.program === prog;
+        let matchStatus = statusValue === 'aktif' ? r.status === 'Aktif' : (r.status === 'Pending' || r.status === 'Di Tolak');
+        return matchKec && matchProg && matchStatus;
+      });
+
+      const totalDana = filtered.reduce((acc, r) => acc + (parseInt(r.bansos.replace(/[^0-9]/g, ''), 10) || 0), 0);
+      resultCountEl.textContent = `${filtered.length} KPM`;
+      resultDanaEl.textContent = `Rp ${totalDana.toLocaleString('id-ID')}`;
+      resultListEl.innerHTML = filtered.length === 0 ? '<li style="color: var(--text-muted); font-style: italic; text-align: center; padding: 10px;">Tidak ada penerima cocok</li>' : '';
+      
+      filtered.forEach(r => {
+        const li = document.createElement('li');
+        li.style.cssText = 'background-color: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); display: flex; justify-content: space-between;';
+        li.innerHTML = `<div><div style="font-weight: 600;">${r.nama}</div><div style="font-size: 10px;">${r.alamat}</div></div><div style="text-align: right;"><div style="font-weight: 700; color: var(--primary-blue);">${r.bansos}</div></div>`;
+        resultListEl.appendChild(li);
+      });
+
+      filterResultBox.style.display = 'block';
+      updateOverviewStats(filtered, true);
+    }
+
+    filterForm.addEventListener('submit', (e) => { e.preventDefault(); applyFilter(); });
+
+    // Executive Report PDF Generation Function
+    const execReportBtn = document.getElementById('execReportBtn');
+    execReportBtn.addEventListener('click', function() {
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const data = JSON.parse(localStorage.getItem('sivibsu_penerima')) || defaultRecipients;
+        const totalPenerima = data.length;
+        let totalDana = 0;
+        const kecCounts = { Beji: 0, Cilodong: 0, Cimanggis: 0 };
+        let activeVerified = 0;
+
+        data.forEach(r => {
+          if (r.status === 'Aktif') {
+            activeVerified++;
+            totalDana += parseInt(r.bansos.replace(/[^0-9]/g, ''), 10) || 0;
+          }
+          if (kecCounts[r.kecamatan] !== undefined) kecCounts[r.kecamatan]++;
+        });
+
+        doc.setFont("helvetica", "bold");
+        doc.text("PEMERINTAH KOTA DEPOK", 105, 18, { align: "center" });
+        doc.text("DINAS SOSIAL KOTA DEPOK", 105, 25, { align: "center" });
+        doc.line(20, 34, 190, 34);
+        doc.text("LAPORAN RINGKASAN EKSEKUTIF REALISASI BANTUAN SOSIAL", 105, 46, { align: "center" });
+        doc.text("2. Metrik Utama Penyaluran", 20, 95);
+        doc.setFont("helvetica", "normal");
+        doc.text(`- Total Penerima Manfaat Terdata: ${totalPenerima} KPM`, 25, 103);
+        doc.text(`- KPM Terverifikasi: ${activeVerified} (${((activeVerified/totalPenerima)*100).toFixed(1)}%)`, 25, 109);
+        doc.text(`- Total Anggaran Tersalurkan: Rp ${totalDana.toLocaleString('id-ID')}`, 25, 115);
+        
+        doc.save("Laporan_Eksekutif_Bansos_Depok.pdf");
+      } catch (err) { alert("Gagal membuat PDF."); }
+    });
+
+    updateVisualizations();
+  </script>
+
+  <!-- Spin keyframes -->
+  <style>
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SiVibsu Publik - Layanan Transparan Bantuan Sosial. Periksa status kepesertaan bansos Anda menggunakan NIK KTP secara aman.">
+  <title>SiVibsu Publik - Layanan Transparan Bantuan Sosial</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="pub-navbar">
+    <div class="container">
+      <a href="index.html" class="pub-logo">
+        <!-- Icon resembling the building logo -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span>SiVibsu Publik</span>
+      </a>
+      <a href="login.html" class="btn btn-navy" style="border-radius: 20px; font-weight: 500;">
+        <span>Login Petugas</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="container">
+    <section class="pub-hero">
+      <div class="pub-hero-left">
+        <div class="pub-hero-badge">
+          <!-- Info Icon -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Portal Informasi Resmi</span>
+        </div>
+        <h1 class="pub-hero-title">Layanan Transparan Bantuan Sosial</h1>
+        <p class="pub-hero-desc">
+          Sistem terpadu untuk memeriksa kelayakan dan status distribusi bantuan sosial Anda dengan cepat dan aman menggunakan NIK.
+        </p>
+        <div style="display: flex; gap: 12px;">
+          <a href="#checker" class="btn btn-navy" style="padding: 12px 24px;">
+            <!-- Search Icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Cek Status NIK
+          </a>
+          <a href="info-program.html" class="btn btn-outline" style="padding: 12px 24px; border-color: #cbd5e1;">
+            <!-- Info Icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Info & Syarat Program
+          </a>
+        </div>
+      </div>
+      <div class="pub-hero-right">
+        <img src="assets/img/control_room_hero.png" alt="Control Room Illustration" class="pub-hero-img">
+      </div>
+    </section>
+
+    <!-- NIK Checker Card Section -->
+    <section id="checker" style="padding: 40px 0 20px 0;">
+      <div class="card-panel checker-card">
+        <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 24px;">
+          <!-- Document Edit Icon -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-navy)" stroke-width="2.5" style="margin-top: 2px;">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <div>
+            <h2 style="font-size: 20px; font-weight: 700; color: var(--primary-navy); margin-bottom: 4px;">Cek Status Bansos (NIK)</h2>
+            <p style="color: var(--text-muted); font-size: 14px;">Pastikan data Anda terdaftar dalam sistem penerima manfaat.</p>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 24px;">
+
+        <form id="nikCheckForm">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="nikInput" style="font-size: 12px; color: var(--text-primary); text-transform: none; font-weight: 700;">NIK (Nomor Induk Kependudukan)</label>
+            <div class="form-input-container">
+              <span class="form-input-icon">
+                <!-- User card icon -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+                  <line x1="7" y1="8" x2="17" y2="8"></line>
+                  <line x1="7" y1="12" x2="17" y2="12"></line>
+                  <circle cx="9" cy="16" r="1"></circle>
+                  <circle cx="15" cy="16" r="1"></circle>
+                </svg>
+              </span>
+              <input 
+                type="text" 
+                id="nikInput" 
+                class="form-input" 
+                placeholder="Masukkan NIK 16 digit" 
+                maxlength="16"
+                pattern="[0-9]{16}"
+                inputmode="numeric"
+                style="padding-left: 44px;"
+                required
+              >
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--text-muted); font-size: 11px;">
+              <!-- Info Circle Icon -->
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>Validasi: hanya angka &bull; Format 16 digit</span>
+            </div>
+            
+            <!-- Hidden error message block -->
+            <p id="errorAlert" style="color: var(--status-ditolak-color); font-size: 12px; font-weight: 600; margin-top: 8px; display: none;"></p>
+          </div>
+
+          <div class="flex-center" style="justify-content: flex-end; gap: 12px; margin-top: 24px;">
+            <button type="button" id="resetBtn" class="btn btn-outline" style="border-color: #2563eb; color: #1a73e8; font-weight: 600; padding: 10px 24px;">Reset</button>
+            <button type="submit" class="btn btn-navy" style="font-weight: 600; padding: 10px 24px;">Cek Bansos</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Data Security Banner -->
+      <div class="card-panel" style="max-width: 580px; margin: 20px auto 0 auto; background-color: #e8f0fe; border-color: rgba(26, 115, 232, 0.2); padding: 16px 20px; display: flex; gap: 16px; align-items: flex-start; box-shadow: none;">
+        <span style="color: #1a73e8; margin-top: 2px;">
+          <!-- Shield Icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </span>
+        <div>
+          <h4 style="font-size: 13px; font-weight: 700; color: #1967d2; margin-bottom: 2px;">Keamanan Data Terjamin</h4>
+          <p style="font-size: 12px; color: #3c4043; line-height: 1.4;">
+            Sistem ini dikelola langsung oleh instansi terkait. Data NIK Anda hanya digunakan untuk keperluan verifikasi status bantuan sosial dan dienkripsi secara aman.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="pub-footer">
+    <div class="container pub-footer-container">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <!-- Logo Icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span style="font-weight: 800; color: white;">SiVibsu</span>
+      </div>
+      
+      <ul class="pub-footer-links">
+        <li><a href="#">Kontak Kami</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Syarat & Ketentuan</a></li>
+        <li><a href="#">Pusat Bantuan</a></li>
+      </ul>
+      
+      <div style="color: #94a3b8; font-size: 12px;">
+        &copy; 2024 Kementerian Sosial Republik Indonesia. Seluruh Hak Cipta Dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const checkForm = document.getElementById('nikCheckForm');
+    const nikInput = document.getElementById('nikInput');
+    const resetBtn = document.getElementById('resetBtn');
+    const errorAlert = document.getElementById('errorAlert');
+
+    // Restrict input to digits
+    nikInput.addEventListener('input', function() {
+      this.value = this.value.replace(/[^0-9]/g, '');
+      errorAlert.style.display = 'none';
+      nikInput.style.borderColor = '';
+    });
+
+    // Reset button
+    resetBtn.addEventListener('click', function() {
+      checkForm.reset();
+      errorAlert.style.display = 'none';
+      nikInput.style.borderColor = '';
+    });
+
+    // Check submit
+    checkForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const val = nikInput.value.trim();
+      
+      if (val.length !== 16 || !/^[0-9]+$/.test(val)) {
+        errorAlert.textContent = 'NIK tidak valid. Pastikan panjang input 16 digit angka.';
+        errorAlert.style.display = 'block';
+        nikInput.style.borderColor = 'var(--status-ditolak-color)';
+        return;
+      }
+
+      // 1. Check local storage database first
+      const stored = localStorage.getItem('sivibsu_penerima');
+      if (stored) {
+        const recipients = JSON.parse(stored);
+        const match = recipients.find(r => r.nik === val);
+        if (match) {
+          if (match.status === 'Aktif') {
+            window.location.href = `hasil-cek.html?nik=${val}`;
+          } else {
+            window.location.href = `gagal.html?nik=${val}`;
+          }
+          return;
+        }
+      }
+
+      // 2. Fallback check digit redirection logic:
+      // Even digit ending -> Success (hasil-cek.html)
+      // Odd digit ending -> Failure (gagal.html)
+      const last = parseInt(val.charAt(15));
+      if (last % 2 === 0) {
+        window.location.href = `hasil-cek.html?nik=${val}`;
+      } else {
+        window.location.href = `gagal.html?nik=${val}`;
+      }
+    });
+  </script>
+</body>
+</html>

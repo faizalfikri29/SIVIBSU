@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hasil Verifikasi NIK Penerima Bantuan Sosial - SiVibsu">
+  <title>Hasil Cek NIK - SiVibsu Publik</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="pub-navbar">
+    <div class="container">
+      <a href="index.html" class="pub-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span>SiVibsu Publik</span>
+      </a>
+      <a href="login.html" class="btn btn-navy" style="border-radius: 20px; font-weight: 500;">
+        <span>Login Petugas</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Body Content -->
+  <main class="container" style="padding-top: 60px; text-align: center;">
+    
+    <h1 style="font-size: 36px; font-weight: 700; color: var(--primary-navy); margin-bottom: 8px;">Hasil Cek NIK</h1>
+    <p style="color: var(--text-muted); font-size: 16px; margin-bottom: 30px;">Status verifikasi penerima bantuan sosial.</p>
+
+    <!-- Success Result Card -->
+    <div class="card-panel result-card-container" style="text-align: left; padding: 40px; margin-bottom: 24px;">
+      
+      <!-- Terdaftar Badge -->
+      <div style="margin-bottom: 24px;">
+        <span class="badge badge-aktif" style="padding: 6px 12px; font-size: 13px;">
+          <span style="display: inline-block; width: 8px; height: 8px; background-color: var(--status-aktif-color); border-radius: 50%;"></span>
+          Terdaftar (Terverifikasi)
+        </span>
+      </div>
+
+      <!-- Recipient Profile Grid -->
+      <div class="grid-2" style="grid-template-columns: 140px 1fr; gap: 32px; align-items: center; margin-bottom: 32px;">
+        
+        <!-- Success Checkmark Avatar -->
+        <div style="position: relative; width: 120px; height: 120px; background-color: #e6f4ea; border-radius: var(--radius-sm);" class="flex-center">
+          <!-- Big Checkmark -->
+          <div style="width: 48px; height: 48px; background-color: #137333; border-radius: 50%; color: white; font-size: 24px;" class="flex-center">
+            ✓
+          </div>
+          <!-- Tiny Verified Shield Bottom Right -->
+          <div style="position: absolute; bottom: 8px; right: 8px; width: 22px; height: 22px; background-color: #ffffff; border-radius: 50%; border: 1px solid var(--border-color); color: var(--primary-navy);" class="flex-center">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Text Profile -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div>
+            <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Atas Nama</div>
+            <div style="font-size: 20px; font-weight: 700; color: var(--primary-navy);" id="resName">Siti Aminah</div>
+          </div>
+          <div>
+            <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Kelurahan</div>
+            <div style="font-size: 20px; font-weight: 700; color: var(--primary-navy);" id="resKelurahan">Sukamaju</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Social Aid details Container -->
+      <div style="background-color: var(--bg-light-blue); border-radius: var(--radius-sm); padding: 20px 24px; margin-bottom: 32px;">
+        <div style="display: flex; align-items: center; gap: 8px; color: #1967d2; margin-bottom: 12px;">
+          <!-- Folder/Floppy Icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span style="font-size: 13px; font-weight: 700;">Bantuan yang tersedia</span>
+        </div>
+        
+        <h3 style="font-size: 22px; font-weight: 700; color: var(--primary-navy); margin-bottom: 12px;" id="resProgramName">Paket Sembako</h3>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #3c4043;">
+          <div style="display: flex; align-items: center; gap: 4px;">
+            <span>&bull;</span>
+            <span>Periode: <strong id="resPeriode">Bulan Ini</strong></span>
+          </div>
+          <div style="color: var(--text-muted);">
+            Nomor surat: <strong style="color: var(--text-primary);" id="resSuratNo">SB-DP-2026-01921</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button id="btnInfoBantuan" class="btn btn-outline" style="border-color: #cbd5e1; font-weight: 600; padding: 10px 24px; border-radius: 6px;">Lihat Info Bantuan</button>
+        <button id="btnUnduhSurat" class="btn btn-navy" style="font-weight: 600; padding: 10px 24px; border-radius: 6px;">Unduh Surat Keterangan</button>
+      </div>
+
+    </div>
+
+    <!-- Back navigation -->
+    <div style="margin-top: 30px; margin-bottom: 60px;">
+      <a href="index.html" style="font-weight: 600; color: #1a73e8; display: inline-flex; align-items: center; gap: 6px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Cek NIK Lainnya
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="pub-footer">
+    <div class="container pub-footer-container">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span style="font-weight: 800; color: white;">SiVibsu</span>
+      </div>
+      
+      <ul class="pub-footer-links">
+        <li><a href="#">Kontak Kami</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Syarat & Ketentuan</a></li>
+        <li><a href="#">Pusat Bantuan</a></li>
+      </ul>
+      
+      <div style="color: #94a3b8; font-size: 12px;">
+        &copy; 2024 Kementerian Sosial Republik Indonesia. Seluruh Hak Cipta Dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Extract NIK parameter to verify
+    const urlParams = new URLSearchParams(window.location.search);
+    const nik = urlParams.get('nik') || '';
+
+    // Active recipient details placeholder
+    let recipientData = {
+      id: 99,
+      nik: nik,
+      nama: 'Siti Aminah',
+      alamat: 'Komp. Mawar Lestari B/4',
+      kecamatan: 'Sukamaju',
+      program: 'Paket Sembako',
+      bansos: 'Rp 600.000',
+      status: 'Aktif',
+      suratNo: 'SV-DP-2026-01921'
+    };
+
+    // 1. Check local storage database first
+    const stored = localStorage.getItem('sivibsu_penerima');
+    let found = false;
+    if (stored) {
+      const recipients = JSON.parse(stored);
+      const match = recipients.find(r => r.nik === nik);
+      if (match) {
+        recipientData = match;
+        found = true;
+      }
+    }
+
+    // If not found in LocalStorage, generate fallback mock details to preserve demo functionality
+    if (!found && nik) {
+      if (nik === '3276021223300003') {
+        recipientData = {
+          id: 3,
+          nik: nik,
+          nama: 'Siti Aminah',
+          alamat: 'Komp. Mawar Lestari B/4',
+          kecamatan: 'Beji',
+          program: 'BLT',
+          bansos: 'Rp 300.000',
+          status: 'Aktif',
+          suratNo: 'SV-DP-2026-03125'
+        };
+      } else if (nik === '3276041234560001') {
+        recipientData = {
+          id: 1,
+          nik: nik,
+          nama: 'Ahmad Syafiq',
+          alamat: 'Jln Indah No 45, RT 01/RW 01',
+          kecamatan: 'Cimanggis',
+          program: 'PKH',
+          bansos: 'Rp 600.000',
+          status: 'Aktif',
+          suratNo: 'SV-DP-2026-04121'
+        };
+      } else {
+        // Fallback default
+        recipientData = {
+          id: 99,
+          nik: nik,
+          nama: 'Siti Aminah',
+          alamat: 'Jln Sukamaju Raya No. 10',
+          kecamatan: 'Sukamaju',
+          program: 'Paket Sembako',
+          bansos: 'Rp 600.000',
+          status: 'Aktif',
+          suratNo: 'SV-DP-2026-01921'
+        };
+      }
+    }
+
+    // Populate UI
+    document.getElementById('resName').textContent = recipientData.nama;
+    document.getElementById('resKelurahan').textContent = recipientData.kecamatan;
+    document.getElementById('resProgramName').textContent = recipientData.program || 'Paket Sembako';
+    document.getElementById('resSuratNo').textContent = recipientData.suratNo || `SV-DP-2026-${String(recipientData.id).padStart(5, '0')}`;
+
+    // Connect button actions
+    document.getElementById('btnInfoBantuan').addEventListener('click', function() {
+      window.location.href = 'info-program.html';
+    });
+
+    document.getElementById('btnUnduhSurat').addEventListener('click', function() {
+      downloadSuratPDF(recipientData);
+    });
+
+    // jsPDF Official Letter Generator Function
+    function downloadSuratPDF(recipient) {
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        // Header / Kop Resmi Dinsos Depok
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(13);
+        doc.text("PEMERINTAH KOTA DEPOK", 105, 18, { align: "center" });
+        doc.setFontSize(16);
+        doc.text("DINAS SOSIAL KOTA DEPOK", 105, 25, { align: "center" });
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        doc.text("Jalan Margonda Raya No. 54, Pancoran Mas, Depok, Jawa Barat", 105, 31, { align: "center" });
+        doc.line(20, 35, 190, 35);
+        doc.setLineWidth(0.6);
+        doc.line(20, 36.2, 190, 36.2);
+
+        // Nomor Surat & Judul
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("SURAT KETERANGAN PENERIMA MANFAAT BANTUAN SOSIAL", 105, 46, { align: "center" });
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        const refNo = recipient.suratNo || `SV-DP-2026-${String(recipient.id).padStart(5, '0')}`;
+        doc.text(`Nomor: ${refNo}`, 105, 51, { align: "center" });
+
+        doc.text("Yang bertanda tangan di bawah ini, Kepala Dinas Sosial Kota Depok menerangkan bahwa:", 20, 65);
+
+        // Recipient details box/grid
+        const startX = 25;
+        const valueX = 85;
+        let startY = 75;
+        const spacing = 7;
+
+        doc.setFont("helvetica", "bold");
+        doc.text("Nomor Induk Kependudukan", startX, startY);
+        doc.setFont("helvetica", "normal");
+        doc.text(`:  ${recipient.nik}`, valueX, startY);
+        
+        startY += spacing;
+        doc.setFont("helvetica", "bold");
+        doc.text("Nama Lengkap", startX, startY);
+        doc.setFont("helvetica", "normal");
+        doc.text(`:  ${recipient.nama}`, valueX, startY);
+
+        startY += spacing;
+        doc.setFont("helvetica", "bold");
+        doc.text("Alamat Lengkap", startX, startY);
+        doc.setFont("helvetica", "normal");
+        doc.text(`:  ${recipient.alamat}`, valueX, startY);
+
+        startY += spacing;
+        doc.setFont("helvetica", "bold");
+        doc.text("Kecamatan", startX, startY);
+        doc.setFont("helvetica", "normal");
+        doc.text(`:  ${recipient.kecamatan} (Kota Depok)`, valueX, startY);
+
+        startY += spacing;
+        doc.setFont("helvetica", "bold");
+        doc.text("Program Bantuan", startX, startY);
+        doc.setFont("helvetica", "normal");
+        doc.text(`:  ${recipient.program || '-'}`, valueX, startY);
+
+        startY += spacing;
+        doc.setFont("helvetica", "bold");
+        doc.text("Total Nilai Subsidi", startX, startY);
+        doc.setFont("helvetica", "normal");
+        doc.text(`:  ${recipient.bansos}`, valueX, startY);
+
+        startY += spacing;
+        doc.setFont("helvetica", "bold");
+        doc.text("Status Verifikasi", startX, startY);
+        doc.setFont("helvetica", "normal");
+        doc.text(`:  Terdaftar & Terverifikasi (DTKS)`, valueX, startY);
+
+        // Body Text
+        doc.text("Nama tersebut di atas dinyatakan BENAR terdaftar dalam DTKS Pemkot Depok sebagai penerima manfaat", 20, 132);
+        doc.text("aktif. Surat keterangan ini dapat digunakan untuk pencairan alokasi bantuan sosial periode berjalan.", 20, 138);
+
+        // Date and sign-off
+        const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+        const dateStr = new Date().toLocaleDateString('id-ID', dateOptions);
+        
+        doc.text(`Depok, ${dateStr}`, 130, 155);
+        doc.text("Kepala Dinas Sosial Kota Depok,", 130, 161);
+        
+        // Signed signature representation
+        doc.setFont("helvetica", "bold");
+        doc.text("Dr. H. Irfan Prasetia, M.Si", 130, 192);
+        doc.line(130, 194, 182, 194);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.text("NIP. 19740812 199903 1 002", 130, 199);
+
+        // Security QR code / Seal simulation
+        doc.rect(20, 155, 30, 30);
+        doc.setFontSize(8);
+        doc.text("VERIFIED BY DINSOS", 35, 168, { align: "center" });
+        doc.text("DEPOK SMART CITY", 35, 173, { align: "center" });
+        doc.setFontSize(7);
+        doc.text(`ID: ${recipient.id}-${recipient.nik.substring(12)}`, 35, 180, { align: "center" });
+
+        doc.save(`Surat_Keterangan_Bansos_${recipient.nik}.pdf`);
+      } catch (err) {
+        console.error("Gagal mencetak PDF:", err);
+        alert("Gagal mencetak PDF.");
+      }
+    }
+  </script>
+</body>
+</html>

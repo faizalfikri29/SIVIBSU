@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hasil Verifikasi NIK Tidak Ditemukan - SiVibsu">
+  <title>NIK Tidak Terdaftar - SiVibsu Publik</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="pub-navbar">
+    <div class="container">
+      <a href="index.html" class="pub-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span>SiVibsu Publik</span>
+      </a>
+      <a href="login.html" class="btn btn-navy" style="border-radius: 20px; font-weight: 500;">
+        <span>Login Petugas</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Body Content -->
+  <main class="container" style="padding-top: 60px; text-align: center;">
+    
+    <h1 style="font-size: 36px; font-weight: 700; color: var(--primary-navy); margin-bottom: 8px;">Hasil Cek NIK</h1>
+    <p style="color: var(--text-muted); font-size: 16px; margin-bottom: 30px;">Status verifikasi penerima bantuan sosial.</p>
+
+    <!-- Failure Result Card -->
+    <div class="card-panel result-card-container gagal" style="text-align: left; padding: 40px; margin-bottom: 24px;">
+      
+      <!-- Tidak Terdaftar Badge -->
+      <div style="margin-bottom: 24px;">
+        <span class="badge badge-ditolak" style="padding: 6px 12px; font-size: 13px;">
+          <span style="display: inline-block; width: 8px; height: 8px; background-color: var(--status-ditolak-color); border-radius: 50%;"></span>
+          Tidak Terdaftar / NIK Tidak Ditemukan
+        </span>
+      </div>
+
+      <!-- Recipient Profile Grid (Empty state) -->
+      <div class="grid-2" style="grid-template-columns: 140px 1fr; gap: 32px; align-items: center; margin-bottom: 32px;">
+        
+        <!-- Warning Icon Avatar -->
+        <div style="position: relative; width: 120px; height: 120px; background-color: #fce8e6; border-radius: var(--radius-sm);" class="flex-center">
+          <!-- Big Warning Exclamation Mark -->
+          <div style="width: 48px; height: 48px; background-color: #c5221f; border-radius: 50%; color: white; font-size: 24px; font-weight: 700;" class="flex-center">
+            !
+          </div>
+        </div>
+
+        <!-- Text Profile -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div>
+            <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Atas Nama</div>
+            <div style="font-size: 20px; font-weight: 700; color: #5f6368;" id="resName">Data Tidak Ditemukan</div>
+          </div>
+          <div>
+            <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Kelurahan</div>
+            <div style="font-size: 20px; font-weight: 700; color: #5f6368;" id="resKelurahan">-</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Required Info Card -->
+      <div style="background-color: #fcf8f2; border: 1px solid #fae3c3; border-radius: var(--radius-sm); padding: 20px 24px; margin-bottom: 32px;">
+        <div style="display: flex; align-items: center; gap: 8px; color: #b06000; margin-bottom: 12px;">
+          <!-- Warning Icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span style="font-size: 13px; font-weight: 700;">Status Kepesertaan DTKS</span>
+        </div>
+        
+        <h3 style="font-size: 20px; font-weight: 700; color: #804000; margin-bottom: 8px;">Data NIK Belum Terdaftar di DTKS</h3>
+        <p style="font-size: 13px; color: #664d03; line-height: 1.6;">
+          NIK yang Anda masukkan tidak terdaftar dalam Data Terpadu Kesejahteraan Sosial (DTKS) Kementerian Sosial. Anda dapat mengajukan pendaftaran secara mandiri ke kantor Kelurahan/Desa setempat dengan membawa fotokopi KTP dan Kartu Keluarga (KK).
+        </p>
+      </div>
+
+      <!-- Action buttons -->
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <a href="index.html" class="btn btn-outline" style="border-color: #cbd5e1; font-weight: 600; padding: 10px 24px;">Kembali</a>
+        <button onclick="alert('Formulir usulan mandiri akan segera diunduh.')" class="btn btn-navy" style="font-weight: 600; padding: 10px 24px;">Pelajari Panduan Usulan</button>
+      </div>
+
+    </div>
+
+    <!-- Back navigation -->
+    <div style="margin-top: 30px; margin-bottom: 60px;">
+      <a href="index.html" style="font-weight: 600; color: #1a73e8; display: inline-flex; align-items: center; gap: 6px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Cek NIK Lainnya
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="pub-footer">
+    <div class="container pub-footer-container">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span style="font-weight: 800; color: white;">SiVibsu</span>
+      </div>
+      
+      <ul class="pub-footer-links">
+        <li><a href="#">Kontak Kami</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Syarat & Ketentuan</a></li>
+        <li><a href="#">Pusat Bantuan</a></li>
+      </ul>
+      
+      <div style="color: #94a3b8; font-size: 12px;">
+        &copy; 2024 Kementerian Sosial Republik Indonesia. Seluruh Hak Cipta Dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Load NIK to display in console or trace if needed
+    const urlParams = new URLSearchParams(window.location.search);
+    const nikVal = urlParams.get('nik');
+    if (nikVal) {
+      console.log(`Checking failed state for NIK: ${nikVal}`);
+    }
+  </script>
+</body>
+</html>

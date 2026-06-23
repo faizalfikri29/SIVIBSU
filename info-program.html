@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Informasi Program & Syarat Penerima Bantuan Sosial - SiVibsu">
+  <title>Info Program & Syarat - SiVibsu Publik</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .program-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      border-left: 6px solid var(--primary-blue);
+      transition: var(--transition-normal);
+    }
+    .program-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .program-card.pkh {
+      border-left-color: var(--primary-navy);
+    }
+    .program-card.bpnt {
+      border-left-color: var(--primary-blue);
+    }
+    .program-card.blt {
+      border-left-color: #f2994a;
+    }
+    .program-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .program-badge-price {
+      background-color: var(--bg-light-blue);
+      color: var(--primary-blue);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .program-list {
+      margin-left: 20px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .program-list li strong {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body style="background-color: var(--bg-base);">
+
+  <!-- Top Navbar -->
+  <nav class="pub-navbar">
+    <div class="container">
+      <a href="index.html" class="pub-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span>SiVibsu Publik</span>
+      </a>
+      <div style="display: flex; gap: 12px;">
+        <a href="index.html" class="btn btn-outline" style="border-radius: 20px; font-weight: 500;">
+          <span>Kembali ke Beranda</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <main class="container" style="padding-top: 60px; max-width: 800px;">
+    
+    <div style="text-align: center; margin-bottom: 48px;">
+      <h1 style="font-size: 36px; font-weight: 800; color: var(--primary-navy); margin-bottom: 8px;">Informasi Program & Syarat Bansos</h1>
+      <p style="color: var(--text-muted); font-size: 16px;">Kriteria Kelayakan dan Ketentuan Administrasi Bantuan Sosial Terpadu</p>
+    </div>
+
+    <!-- PKH -->
+    <section class="program-card pkh">
+      <div class="program-header">
+        <div>
+          <h2 style="font-size: 22px; font-weight: 700; color: var(--primary-navy); margin-bottom: 4px;">PKH (Program Keluarga Harapan)</h2>
+          <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Bantuan Sosial Bersyarat Pemerintah Kota Depok</span>
+        </div>
+        <div class="program-badge-price" style="background-color: #f1f5f9; color: var(--primary-navy);">
+          Nominal: Rp 600.000 / Tahap
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #3c4043; line-height: 1.6;">
+        Program pemberian bantuan sosial bersyarat kepada Keluarga Miskin (KM) yang ditetapkan sebagai keluarga penerima manfaat PKH. Upaya ini diarahkan untuk mempercepat penanggulangan kemiskinan dan meningkatkan kualitas SDM.
+      </p>
+      
+      <div style="margin-top: 20px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: var(--primary-navy); text-transform: uppercase; letter-spacing: 0.5px;">Syarat & Kriteria Kelayakan:</h3>
+        <ul class="program-list">
+          <li><strong>Komponen Kesehatan:</strong> Ibu hamil/menyusui atau anak usia dini (0-6 tahun).</li>
+          <li><strong>Komponen Pendidikan:</strong> Anak usia sekolah SD/SMP/SMA/Sederajat aktif.</li>
+          <li><strong>Komponen Kesejahteraan Sosial:</strong> Lanjut usia mulai 60 tahun ke atas atau penyandang disabilitas berat.</li>
+          <li><strong>Syarat Administrasi:</strong> Terdaftar resmi dalam DTKS Kemensos, memiliki Kartu Keluarga aktif, dan lolos proses verifikasi lapangan oleh verifikator dinas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BPNT -->
+    <section class="program-card bpnt">
+      <div class="program-header">
+        <div>
+          <h2 style="font-size: 22px; font-weight: 700; color: var(--primary-navy); margin-bottom: 4px;">BPNT (Bantuan Pangan Non Tunai)</h2>
+          <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Kartu Sembako / Bantuan Pangan</span>
+        </div>
+        <div class="program-badge-price">
+          Nominal: Rp 900.000 / Periode
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #3c4043; line-height: 1.6;">
+        Bantuan sosial pangan dalam bentuk non-tunai dari pemerintah yang diberikan kepada KPM setiap bulannya melalui akun elektronik untuk membeli bahan pangan di e-warong setempat. Di wilayah Depok, alokasi sering dirapel per 3 bulan (total Rp 900.000).
+      </p>
+      
+      <div style="margin-top: 20px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: var(--primary-navy); text-transform: uppercase; letter-spacing: 0.5px;">Syarat & Kriteria Kelayakan:</h3>
+        <ul class="program-list">
+          <li><strong>Kriteria Sosial:</strong> Keluarga dengan kondisi sosial ekonomi 25% terendah di daerah asal.</li>
+          <li><strong>Kriteria Kepemilikan:</strong> Memiliki Kartu Keluarga Sejahtera (KKS) merah-putih aktif.</li>
+          <li><strong>Syarat Administrasi:</strong> NIK KTP tervalidasi dukcapil setempat, terdata aktif dalam DTKS nasional, dan tidak berstatus sebagai ASN, TNI, POLRI, atau pensiunan negara.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLT -->
+    <section class="program-card blt">
+      <div class="program-header">
+        <div>
+          <h2 style="font-size: 22px; font-weight: 700; color: var(--primary-navy); margin-bottom: 4px;">BLT Dana Desa (Bantuan Langsung Tunai)</h2>
+          <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Bantuan Tunai Penanganan Kemiskinan Ekstrem</span>
+        </div>
+        <div class="program-badge-price" style="background-color: #fdf4e9; color: #b06000;">
+          Nominal: Rp 300.000 / Bulan
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #3c4043; line-height: 1.6;">
+        Bantuan langsung tunai yang dialokasikan dari dana kelurahan/desa setempat untuk membantu meringankan beban finansial masyarakat miskin ekstrem pasca pemulihan ekonomi nasional.
+      </p>
+      
+      <div style="margin-top: 20px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: var(--primary-navy); text-transform: uppercase; letter-spacing: 0.5px;">Syarat & Kriteria Kelayakan:</h3>
+        <ul class="program-list">
+          <li><strong>Kriteria Utama:</strong> Kehilangan mata pencaharian utama, memiliki anggota keluarga yang menderita sakit menahun/kronis.</li>
+          <li><strong>Komponen Non-Ganda:</strong> Keluarga miskin yang belum pernah terdaftar sebagai penerima bantuan sosial PKH maupun BPNT (tidak ganda alokasi).</li>
+          <li><strong>Syarat Administrasi:</strong> Membawa Surat Pengantar dari RT/RW setempat, terdaftar dalam basis sasaran percepatan penghapusan kemiskinan ekstrem (P3KE), dan disahkan melalui musyawarah kelurahan setempat.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Back Navigation Link -->
+    <div style="text-align: center; margin-top: 40px; margin-bottom: 80px;">
+      <a href="index.html" class="btn btn-outline" style="padding: 12px 28px; border-radius: 20px; font-weight: 700;">
+        Kembali ke Halaman Pencarian NIK
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="pub-footer">
+    <div class="container pub-footer-container">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span style="font-weight: 800; color: white;">SiVibsu</span>
+      </div>
+      
+      <ul class="pub-footer-links">
+        <li><a href="#">Kontak Kami</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Syarat & Ketentuan</a></li>
+        <li><a href="#">Pusat Bantuan</a></li>
+      </ul>
+      
+      <div style="color: #94a3b8; font-size: 12px;">
+        &copy; 2024 Kementerian Sosial Republik Indonesia. Seluruh Hak Cipta Dilindungi.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

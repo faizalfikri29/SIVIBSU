@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Peta Sebaran Penerima Bantuan Sosial - SiVibsu Portal Dashboard">
+  <title>Peta Sebaran - SiVibsu Portal</title>
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
+  <script>
+    // Session Guard
+    if (localStorage.getItem('sivibsu_auth') !== 'true') {
+      window.location.href = '../login.html';
+    }
+  </script>
+</head>
+<body style="background-color: var(--bg-base); display: flex; flex-direction: column; height: 100vh; overflow: hidden;">
+
+  <!-- Portal Header -->
+  <header class="portal-header">
+    <div class="container">
+      <div class="portal-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-navy)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>SiVibsu Portal</span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="portal-nav">
+        <a href="index.html" class="portal-nav-link">Dashboard</a>
+        <a href="data-penerima.html" class="portal-nav-link">Data Penerima</a>
+        <a href="peta-sebaran.html" class="portal-nav-link active">Peta Sebaran</a>
+        <a href="integrasi.html" class="portal-nav-link">Integrasi Lembaga</a>
+      </nav>
+
+      <!-- Profile & Logout -->
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2;">
+          <span id="headerUserName" style="font-size: 13px; font-weight: 700; color: var(--primary-navy);">Nama Petugas</span>
+          <span id="headerUserRole" style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Role</span>
+        </div>
+        <span style="color: var(--primary-navy); cursor: pointer;" class="flex-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <button id="logoutBtn" class="btn btn-outline" style="border-radius: 6px; padding: 6px 14px; font-size: 13px; font-weight: 600; border-color: var(--primary-navy); color: var(--primary-navy);">
+          <span>Logout</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Map Layout Wrapper -->
+  <div class="map-page-wrapper">
+    
+    <!-- Left Sidebar filter control panel -->
+    <aside class="map-sidebar">
+      
+      <!-- Top Section: Filter Form -->
+      <div style="margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2 style="font-size: 18px; font-weight: 700; color: var(--primary-navy);">Filter Data</h2>
+          <!-- Refresh filter circle arrow icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5" style="cursor: pointer;" onclick="resetFilters()">
+            <path d="M23 4v6h-6"></path>
+            <path d="M1 20v-6h6"></path>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </div>
+
+        <form id="mapFilterForm">
+          <!-- Pencarian Lokasi -->
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="searchLoc" style="font-weight: 500; font-size: 13px;">Pencarian Lokasi</label>
+            <div class="form-input-container">
+              <span class="form-input-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input type="text" id="searchLoc" class="form-input" style="padding-left: 36px; padding-top: 8px; padding-bottom: 8px; font-size: 13px;" placeholder="Cari Desa/Kelurahan...">
+            </div>
+          </div>
+
+          <!-- Kecamatan Dropdown -->
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="selectKec" style="font-weight: 500; font-size: 13px;">Kecamatan</label>
+            <select id="selectKec" class="form-input" style="background-color: white; font-size: 13px; padding: 8px 10px;">
+              <option value="all">Pilih Kecamatan</option>
+              <option value="Cimanggis">Cimanggis</option>
+              <option value="Cilodong">Cilodong</option>
+              <option value="Beji">Beji</option>
+            </select>
+          </div>
+
+          <!-- Program Checkboxes -->
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label class="form-label" style="font-weight: 500; font-size: 13px; margin-bottom: 10px;">Program Bantuan</label>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; color: var(--text-primary);">
+                <input type="checkbox" id="checkPkh" checked style="accent-color: var(--primary-navy); width: 16px; height: 16px;">
+                <span>PKH (Program Keluarga Harapan)</span>
+              </label>
+              
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; color: var(--text-primary);">
+                <input type="checkbox" id="checkBpnt" checked style="accent-color: var(--primary-navy); width: 16px; height: 16px;">
+                <span>BPNT (Bantuan Pangan Non Tunai)</span>
+              </label>
+              
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; color: var(--text-primary);">
+                <input type="checkbox" id="checkBlt" style="accent-color: var(--primary-navy); width: 16px; height: 16px;">
+                <span>BLT Dana Desa</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-navy" style="width: 100%; border-radius: 6px; padding: 10px; font-size: 13px; display: flex; justify-content: center; gap: 8px;">
+            <!-- Filter Icon -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <span>Terapkan Filter</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Divider line -->
+      <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 20px;">
+
+      <!-- Bottom Section: Statistik Wilayah progress bars -->
+      <div>
+        <div style="font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;">Statistik Wilayah</div>
+        <h3 style="font-size: 14px; font-weight: 700; color: var(--primary-navy); margin-bottom: 16px;">Ringkasan Wilayah</h3>
+
+        <!-- Cimanggis -->
+        <div class="district-stat-row">
+          <div class="district-stat-info">
+            <span style="color: var(--text-primary);">Cimanggis</span>
+            <span style="color: var(--primary-navy);" id="kecCimanggisCount">14.520 KPM</span>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="kecCimanggisBar" style="width: 75%; background-color: var(--primary-navy);"></div>
+          </div>
+        </div>
+
+        <!-- Cilodong -->
+        <div class="district-stat-row">
+          <div class="district-stat-info">
+            <span style="color: var(--text-primary);">Cilodong</span>
+            <span style="color: var(--primary-navy);" id="kecCilodongCount">12.100 KPM</span>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="kecCilodongBar" style="width: 60%; background-color: var(--primary-navy);"></div>
+          </div>
+        </div>
+
+        <!-- Beji -->
+        <div class="district-stat-row" style="margin-bottom: 20px;">
+          <div class="district-stat-info">
+            <span style="color: var(--text-primary);">Beji</span>
+            <span style="color: var(--primary-navy);" id="kecBejiCount">9.850 KPM</span>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="kecBejiBar" style="width: 45%; background-color: var(--primary-navy);"></div>
+          </div>
+        </div>
+
+        <a href="data-penerima.html" style="font-size: 12px; font-weight: 700; color: var(--primary-blue); display: inline-flex; align-items: center; gap: 4px;">
+          <span>Lihat Detail Lengkap</span>
+          <span>&gt;</span>
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- Right-aligned Map Canvas -->
+    <main class="map-container-main">
+      <div id="map" style="width: 100%; height: 100%; z-index: 10;"></div>
+    </main>
+
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    // Load profile info
+    const username = localStorage.getItem('sivibsu_username') || 'Petugas';
+    const role = localStorage.getItem('sivibsu_role') || 'Petugas Input';
+    document.getElementById('headerUserName').textContent = username;
+    document.getElementById('headerUserRole').textContent = role;
+
+    // Handle Logout
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', function() {
+      localStorage.removeItem('sivibsu_auth');
+      window.location.href = '../index.html';
+    });
+
+    // Reset filters
+    function resetFilters() {
+      document.getElementById('mapFilterForm').reset();
+      updateMapAndSidebar();
+      if (map) {
+        map.setView([-6.3756, 106.835], 12.5);
+      }
+      alert('Filter peta berhasil direset!');
+    }
+
+    // Default coordinates for subdistricts
+    const kecCoordinates = {
+      Cimanggis: [-6.3686, 106.8687],
+      Cilodong: [-6.4253, 106.8340],
+      Beji: [-6.3644, 106.8153]
+    };
+
+    let map;
+    let markerLayerGroup;
+
+    // Load map
+    try {
+      // Centered around Depok
+      map = L.map('map').setView([-6.3756, 106.835], 12.5);
+
+      // Dark Matter Map Tiles
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 20
+      }).addTo(map);
+
+      markerLayerGroup = L.layerGroup().addTo(map);
+    } catch (e) {
+      console.warn("Leaflet map could not load. Checking offline state.", e);
+    }
+
+    function updateMapAndSidebar() {
+      // 1. Load Data
+      const defaultRecipients = [
+        { id: 1, nik: '3276041234560001', nama: 'Ahmad Syafiq', alamat: 'Jln Indah No 45, RT 01/RW 01', kecamatan: 'Cimanggis', status: 'Aktif', bansos: 'Rp 600.000', program: 'PKH' },
+        { id: 2, nik: '3276059876540002', nama: 'Sholihin Akbar', alamat: 'Jln Setu Raya Blok C No 12', kecamatan: 'Cilodong', status: 'Pending', bansos: 'Rp 0', program: 'BPNT' },
+        { id: 3, nik: '3276021223300003', nama: 'Siti Aminah', alamat: 'Komp. Mawar Lestari B/4', kecamatan: 'Beji', status: 'Di Tolak', bansos: '-', program: 'BLT' },
+        { id: 4, nik: '3276045544330004', nama: 'Budi Santoso', alamat: 'Jln Merdeka Timur Gg. 2', kecamatan: 'Cimanggis', status: 'Aktif', bansos: 'Rp 1.200.000', program: 'PKH' }
+      ];
+      
+      const data = JSON.parse(localStorage.getItem('sivibsu_penerima')) || defaultRecipients;
+
+      // 2. Count for Sidebar Statistics (Representing City Scale counts plus local database)
+      const counts = { Cimanggis: 14520, Cilodong: 12100, Beji: 9850 };
+      data.forEach(r => {
+        if (r.kecamatan && counts[r.kecamatan] !== undefined) {
+          counts[r.kecamatan]++;
+        }
+      });
+
+      // Update Sidebar elements
+      document.getElementById('kecCimanggisCount').textContent = `${counts.Cimanggis.toLocaleString('id-ID')} KPM`;
+      document.getElementById('kecCilodongCount').textContent = `${counts.Cilodong.toLocaleString('id-ID')} KPM`;
+      document.getElementById('kecBejiCount').textContent = `${counts.Beji.toLocaleString('id-ID')} KPM`;
+
+      // Set progress widths (max 18000 KPM for scale)
+      document.getElementById('kecCimanggisBar').style.width = `${(counts.Cimanggis / 18000) * 100}%`;
+      document.getElementById('kecCilodongBar').style.width = `${(counts.Cilodong / 18000) * 100}%`;
+      document.getElementById('kecBejiBar').style.width = `${(counts.Beji / 18000) * 100}%`;
+
+      // 3. Clear Map Markers and Draw new ones based on filters
+      if (!markerLayerGroup) return;
+      markerLayerGroup.clearLayers();
+
+      const searchVal = document.getElementById('searchLoc').value.toLowerCase().trim();
+      const selectedKec = document.getElementById('selectKec').value;
+      const pkhChecked = document.getElementById('checkPkh').checked;
+      const bpntChecked = document.getElementById('checkBpnt').checked;
+      const bltChecked = document.getElementById('checkBlt').checked;
+
+      // Map dynamic points
+      data.forEach((pt, index) => {
+        // Apply search & dropdown filter
+        const matchSearch = !searchVal || pt.nama.toLowerCase().includes(searchVal) || pt.alamat.toLowerCase().includes(searchVal);
+        const matchKec = selectedKec === 'all' || pt.kecamatan === selectedKec;
+        
+        let matchProg = false;
+        if (pt.program === 'PKH' && pkhChecked) matchProg = true;
+        if (pt.program === 'BPNT' && bpntChecked) matchProg = true;
+        if (pt.program === 'BLT' && bltChecked) matchProg = true;
+
+        if (matchSearch && matchKec && matchProg) {
+          const baseCoords = kecCoordinates[pt.kecamatan] || [-6.3756, 106.835];
+          
+          // Generate pseudo-random offset (jitter) based on NIK or ID to keep markers in the same spot
+          const seed = parseInt(pt.nik.substring(10)) || pt.id;
+          const latOffset = ((seed % 7) - 3.5) * 0.004;
+          const lngOffset = (((seed * 3) % 7) - 3.5) * 0.004;
+          const coords = [baseCoords[0] + latOffset, baseCoords[1] + lngOffset];
+
+          // Determine marker color based on status
+          let markerColor = "#1a73e8"; // Blue for active/default
+          if (pt.status === 'Di Tolak') markerColor = "#c5221f"; // Red
+          else if (pt.status === 'Pending') markerColor = "#f2994a"; // Orange/Yellow
+
+          // Main dot
+          const marker = L.circleMarker(coords, {
+            radius: 7,
+            fillColor: markerColor,
+            color: "#ffffff",
+            weight: 1.5,
+            opacity: 1,
+            fillOpacity: 0.8
+          });
+
+          // Glow halo
+          const glow = L.circleMarker(coords, {
+            radius: 14,
+            fillColor: markerColor,
+            color: markerColor,
+            weight: 0.5,
+            opacity: 0.3,
+            fillOpacity: 0.15
+          });
+
+          glow.addTo(markerLayerGroup);
+          marker.addTo(markerLayerGroup).bindPopup(`
+            <div style="font-family: var(--font-sans); color: var(--primary-navy); min-width: 160px;">
+              <h4 style="margin: 0 0 6px 0; font-size: 13px; font-weight: 700;">${pt.nama}</h4>
+              <p style="margin: 0 0 4px 0; font-size: 11px;"><b>NIK:</b> ${pt.nik}</p>
+              <p style="margin: 0 0 4px 0; font-size: 11px;"><b>Alamat:</b> ${pt.alamat}</p>
+              <p style="margin: 0 0 4px 0; font-size: 11px;"><b>Program:</b> <span class="badge" style="padding: 1px 6px; font-size: 9px; background-color: var(--bg-light-blue); color: var(--primary-navy);">${pt.program}</span></p>
+              <p style="margin: 0 0 0 0; font-size: 11px;"><b>Status:</b> ${pt.status === 'Aktif' ? '<span style="color:#137333; font-weight:700;">Aktif</span>' : pt.status === 'Pending' ? '<span style="color:#1a73e8; font-weight:700;">Pending</span>' : '<span style="color:#c5221f; font-weight:700;">Di Tolak</span>'}</p>
+            </div>
+          `);
+        }
+      });
+    }
+
+    // Filter Form Submit
+    document.getElementById('mapFilterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      updateMapAndSidebar();
+    });
+
+    // Run initially
+    updateMapAndSidebar();
+  </script>
+</body>
+</html>

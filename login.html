@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login Petugas Administrasi - SiVibsu Portal">
+  <title>Login Petugas - SiVibsu Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body style="background-color: var(--bg-base);">
+
+  <!-- Top Navbar -->
+  <nav class="pub-navbar">
+    <div class="container">
+      <a href="index.html" class="pub-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+          <path d="M3 22V8l9-5 9 5v14"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span>SiVibsu Publik</span>
+      </a>
+      <a href="index.html" class="btn btn-outline" style="border-radius: 20px; font-weight: 500;">
+        <span>Kembali ke Beranda</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Login Form Wrapper -->
+  <main class="container" style="padding-top: 60px; display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+    <div class="card-panel" style="width: 100%; max-width: 440px; padding: 40px;">
+      
+      <div style="text-align: center; margin-bottom: 28px;">
+        <h2 style="font-size: 24px; font-weight: 700; color: var(--primary-navy); margin-bottom: 6px;">Login Petugas</h2>
+        <p style="color: var(--text-muted); font-size: 14px;">Akses panel administrasi bantuan sosial.</p>
+      </div>
+
+      <!-- Success Notification -->
+      <div id="regSuccess" style="display: none; background-color: var(--status-aktif-bg); color: var(--status-aktif-color); border: 1px solid rgba(19, 115, 51, 0.2); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; font-weight: 600; margin-bottom: 20px; text-align: center;">
+        Pendaftaran akun berhasil! Silakan masuk.
+      </div>
+
+      <!-- Credentials Hint Banner -->
+      <div style="background-color: var(--bg-light-blue); border: 1px solid rgba(26, 115, 232, 0.2); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 24px; font-size: 13px; color: #3c4043; line-height: 1.5;">
+        <span style="color: #1967d2; font-weight: 700; display: block; margin-bottom: 4px;">Akun Uji Coba:</span>
+        Email: <strong style="color: var(--text-primary);">admin@sivibsu.go.id</strong><br>
+        Sandi: <strong style="color: var(--text-primary);">admin123</strong>
+      </div>
+
+      <form id="authLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Petugas</label>
+          <div class="form-input-container">
+            <span class="form-input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <input type="email" id="loginEmail" class="form-input" style="padding-left: 44px;" placeholder="nama@sivibsu.go.id" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <label class="form-label" style="margin-bottom: 0;" for="loginPassword">Kata Sandi</label>
+            <a href="#" style="font-size: 12px; color: var(--primary-blue); font-weight: 600;">Lupa Sandi?</a>
+          </div>
+          <div class="form-input-container">
+            <span class="form-input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input type="password" id="loginPassword" class="form-input" style="padding-left: 44px; padding-right: 50px;" placeholder="Kata sandi akun" required>
+            <button type="button" id="pwdToggle" style="position: absolute; right: 14px; background: none; border: none; font-size: 11px; font-weight: 700; color: var(--text-muted); cursor: pointer;">LIHAT</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; gap: 8px; margin-top: 20px; margin-bottom: 24px;">
+          <input type="checkbox" id="rememberMe" style="accent-color: var(--primary-navy); width: 15px; height: 15px; cursor: pointer;">
+          <label for="rememberMe" style="font-size: 13px; color: var(--text-muted); cursor: pointer; user-select: none;">Ingat saya di perangkat ini</label>
+        </div>
+
+        <button type="submit" class="btn btn-navy" style="width: 100%; padding: 12px; font-size: 14px;">Masuk ke Portal</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 24px; font-size: 13px; color: var(--text-muted);">
+        Belum terdaftar sebagai petugas? <a href="register.html" style="font-weight: 600;">Daftar Akun Baru</a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // URL Success Notification parameters
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('registered') === 'success') {
+      document.getElementById('regSuccess').style.display = 'block';
+    }
+
+    // Toggle Password Visibility
+    const pwdInput = document.getElementById('loginPassword');
+    const pwdToggle = document.getElementById('pwdToggle');
+    pwdToggle.addEventListener('click', function() {
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        pwdToggle.textContent = 'SEMBUNYI';
+      } else {
+        pwdInput.type = 'password';
+        pwdToggle.textContent = 'LIHAT';
+      }
+    });
+
+    // Form Submit
+    const form = document.getElementById('authLoginForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = pwdInput.value;
+
+      // Mock login state verification
+      let authorized = false;
+      let userName = 'Ahmad Syafiq';
+      let userRole = 'Admin';
+
+      // Check registered officer in localStorage
+      const registeredOfficerStr = localStorage.getItem('sivibsu_registered_officer');
+      const registeredOfficer = registeredOfficerStr ? JSON.parse(registeredOfficerStr) : null;
+
+      if (email === 'admin@sivibsu.go.id' && pass === 'admin123') {
+        authorized = true;
+        userName = 'Administrator';
+        userRole = 'Admin';
+      } else if (registeredOfficer && email === registeredOfficer.email) {
+        authorized = true;
+        userName = registeredOfficer.name;
+        userRole = registeredOfficer.role || 'Petugas Input';
+      } else {
+        // Fallback for simple demo logins
+        authorized = true;
+        userName = email.split('@')[0];
+        userName = userName.charAt(0).toUpperCase() + userName.slice(1);
+        userRole = 'Petugas Input';
+      }
+
+      if (authorized) {
+        localStorage.setItem('sivibsu_auth', 'true');
+        localStorage.setItem('sivibsu_username', userName);
+        localStorage.setItem('sivibsu_email', email);
+        localStorage.setItem('sivibsu_role', userRole);
+        window.location.href = 'dashboard/index.html';
+      }
+    });
+  </script>
+</body>
+</html>
